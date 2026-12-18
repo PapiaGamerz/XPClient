@@ -6,7 +6,7 @@ ARM64 Android Minecraft: Java Edition launcher preview. This build uses the supp
 
 **[Download XP-Client-debug.apk](https://github.com/PapiaGamerz/XPClient/releases/download/v0.1.0-alpha.3/XP-Client-debug.apk)** from the [GitHub Release](https://github.com/PapiaGamerz/XPClient/releases/tag/v0.1.0-alpha.3).
 
-APK size: 58,191,451 bytes (about 55.5 MiB). Package: `com.xpclient.launcher.debug`. Target: ARM64 Android, minimum SDK 23. It includes 22 native ARM64 libraries and Java runtime component archives.
+APK size: 58,191,443 bytes (about 55.5 MiB). Package: `com.xpclient.launcher.debug`. Target: ARM64 Android, minimum SDK 23. It includes 22 native ARM64 libraries and Java runtime component archives.
 
 ## Source and build
 

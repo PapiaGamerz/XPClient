@@ -15,7 +15,7 @@ The supplied archives identify themselves as different full Android launchers wi
 
 The integrated project is `XPClient-Source` (kept separate from the untouched archive extractions). It builds from the exact Copper 1.0.3 tag with its four pinned submodules. The app uses Copper's profile selection, auth, content manager, controls, and launch pipeline in a Zalith-inspired landscape layout: wide action cards at home, a separate profile/launch pane, and a wider detail pane for configuration screens. The build uses application ID `com.xpclient.launcher`, debug suffix `.debug`, ARM64-only native packaging, the supplied XP logo, and XP blue-violet theme defaults. It also applies local compatibility handling for optional frame-counter symbols missing from the pinned MojoExec submodule.
 
-A complete `:app_mojo:assembleFullDebug` for alpha.3 succeeded on 2026-12-18. The resulting `XP-Client-debug.apk` is 58,191,451 bytes, contains 22 `arm64-v8a` native libraries plus bundled Java runtime components, and is signed with the standard debug key. The prior alpha.1 catalog scaffold was not a Minecraft launcher.
+A complete `:app_mojo:assembleFullDebug` for alpha.3 succeeded on 2026-12-18. The resulting `XP-Client-debug.apk` is 58,191,443 bytes, contains 22 `arm64-v8a` native libraries plus bundled Java runtime components, and is signed with the standard debug key. The prior alpha.1 catalog scaffold was not a Minecraft launcher.
 
 ## Not implemented / not verified
 
