@@ -91,6 +91,11 @@ public class ControlJoystick extends JoystickView implements ControlInterface {
     @Override
     public void setProperties(ControlData properties, boolean changePos) {
         mControlData = (ControlJoystickData) properties;
+        if (mControlData.bgColor == 0x4D000000 && mControlData.cornerRadius == 0f) {
+            mControlData.bgColor = 0x663A8DFF;
+            mControlData.strokeColor = 0xCC63E6FF;
+            mControlData.strokeWidth = 2f;
+        }
         mControlData.isHideable = true;
         ControlInterface.super.setProperties(properties, changePos);
         postDelayed(() -> {

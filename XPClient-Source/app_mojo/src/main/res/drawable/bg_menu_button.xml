@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Material 3 Expressive: large rounded item that squares off while it is pressed -->
+<!-- XP Client: compact blue-violet rounded rectangle button -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
     android:color="?attr/colorControlHighlight">
     <item>
@@ -11,14 +11,14 @@
             <selector>
                 <item android:state_pressed="true">
                     <shape android:shape="rectangle">
-                        <corners android:radius="14dp" />
-                        <solid android:color="?attr/colorSecondaryContainer" />
+                        <corners android:radius="16dp" />
+                        <solid android:color="#FF2857B8" />
                     </shape>
                 </item>
                 <item>
                     <shape android:shape="rectangle">
-                        <corners android:radius="28dp" />
-                        <solid android:color="?attr/colorSurfaceContainerHigh" />
+                        <corners android:radius="16dp" />
+                        <solid android:color="#FF18223D" />
                     </shape>
                 </item>
             </selector>
@@ -31,7 +31,7 @@
             android:insetRight="8dp"
             android:insetBottom="4dp">
             <shape android:shape="rectangle">
-                <corners android:radius="28dp" />
+                <corners android:radius="16dp" />
                 <solid android:color="@android:color/white" />
             </shape>
         </inset>

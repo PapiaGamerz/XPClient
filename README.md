@@ -4,7 +4,7 @@ ARM64 Android Minecraft: Java Edition launcher preview. This build uses the supp
 
 ## Download
 
-**[Download XP-Client-debug.apk](https://github.com/PapiaGamerz/XPClient/releases/download/v0.1.0-alpha.1/XP-Client-debug.apk)** from the [GitHub Release](https://github.com/PapiaGamerz/XPClient/releases/tag/v0.1.0-alpha.1).
+**[Download XP-Client-debug.apk](https://github.com/PapiaGamerz/XPClient/releases/download/v0.1.0-alpha.2/XP-Client-debug.apk)** from the [GitHub Release](https://github.com/PapiaGamerz/XPClient/releases/tag/v0.1.0-alpha.2).
 
 APK size: 61,334,680 bytes (about 58.5 MiB). Package: `com.xpclient.launcher.debug`. Target: ARM64 Android, minimum SDK 23. It includes 22 native ARM64 libraries and Java runtime component archives.
 
@@ -27,6 +27,6 @@ cd 'D:\XP Client\XPClient-Source'
 
 ## Preview status
 
-This is an alpha debug build, not a final release. The launcher UI is still Copper-derived with XP branding; the custom XP home dashboard and Discord Rich Presence are not implemented. No Android device was attached during build, so installation, account login, Minecraft download, and gameplay have not been device-tested. See [`CHANGELOG.md`](CHANGELOG.md) and [`documentation/SOURCE_INTEGRATION_REPORT.md`](documentation/SOURCE_INTEGRATION_REPORT.md) for the full changes and known limitations.
+This is an alpha debug build, not a final release. The launcher and touch controls now use XP blue styling; the custom XP home dashboard and Discord Rich Presence are not implemented. No Android device was attached during build, so installation, account login, Minecraft download, and gameplay have not been device-tested. See [`CHANGELOG.md`](CHANGELOG.md) and [`documentation/SOURCE_INTEGRATION_REPORT.md`](documentation/SOURCE_INTEGRATION_REPORT.md) for the full changes and known limitations.
 
 The source includes components under several upstream licenses, including GPL and AGPL. Keep the included license files and corresponding source available when redistributing; review the source integration report before using this build publicly.

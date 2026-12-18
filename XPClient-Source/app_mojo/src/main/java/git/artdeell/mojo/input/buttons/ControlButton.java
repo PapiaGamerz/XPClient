@@ -51,7 +51,7 @@ public class ControlButton extends TextView implements ControlInterface {
         setAllCaps(LauncherPreferences.PREF_BUTTON_ALL_CAPS);
         setTextColor(Color.WHITE);
         setPadding(4, 4, 4, 4);
-        setTextSize(14); // Nullify the default size setting
+        setTextSize(16); // Keep labels readable above the larger touch targets.
         setOutlineProvider(null); // Disable shadow casting, removing one drawing pass
 
         //setOnLongClickListener(this);
@@ -92,6 +92,24 @@ public class ControlButton extends TextView implements ControlInterface {
     }
 
     public void setProperties(ControlData properties, boolean changePos) {
+        // Restyle the stock Copper control layout once. The colors and zero radius identify
+        // untouched defaults; custom control layouts retain their chosen colors and geometry.
+        if (!Tools.isValidString(properties.bitmapTag)
+                && properties.bgColor == 0x4D000000
+                && properties.cornerRadius == 0f) {
+            properties.bgColor = 0x663A8DFF;
+            properties.strokeColor = 0xCC63E6FF;
+            properties.strokeWidth = 1.25f;
+            properties.cornerRadius = 100f;
+            if (properties.getWidth() == 50f && properties.getHeight() == 50f) {
+                properties.setWidth(58f);
+                properties.setHeight(58f);
+            } else if (properties.getWidth() == 80f && properties.getHeight() == 30f) {
+                properties.setWidth(88f);
+                properties.setHeight(38f);
+                properties.cornerRadius = 72f;
+            }
+        }
         mProperties = properties;
         ControlInterface.super.setProperties(properties, changePos);
 
