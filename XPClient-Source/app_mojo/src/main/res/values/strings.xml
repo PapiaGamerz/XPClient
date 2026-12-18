@@ -1008,6 +1008,8 @@
     <!-- Home screen tiles -->
     <string name="home_tile_controller_settings">Controller settings</string>
     <string name="home_tile_instance">Add instance tile</string>
+    <string name="home_tile_about">About XP Client</string>
+    <string name="home_tile_about_message">XP Client · Minecraft Java Edition launcher\nVersion %1$s\n\nLauncher layout inspired by Zalith Launcher; game engine and profile system based on Copper Launcher.</string>
     <string name="home_tile_separator">Separator</string>
     <string name="home_add_tile_title">Add tile</string>
     <string name="home_add_tile">Add tile</string>

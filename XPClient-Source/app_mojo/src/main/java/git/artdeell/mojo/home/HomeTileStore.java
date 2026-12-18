@@ -94,8 +94,8 @@ public final class HomeTileStore {
     @NonNull
     public static List<HomeTile> defaults() {
         List<HomeTile> tiles = new ArrayList<>();
-        tiles.add(new HomeTile(HomeTileType.WIKI, 0, 0, COLUMNS / 2, 1));
-        tiles.add(new HomeTile(HomeTileType.DISCORD, COLUMNS / 2, 0, COLUMNS / 2, 1));
+        // A larger selected-profile card occupies the launch pane.
+        tiles.add(new HomeTile(HomeTileType.INSTANCE, 0, 0, COLUMNS, 8));
         return tiles;
     }
 
@@ -104,19 +104,13 @@ public final class HomeTileStore {
     public static List<HomeTile> sidebarDefaults(@NonNull Context context) {
         List<HomeTile> tiles = new ArrayList<>();
         int w = SIDEBAR_COLUMNS;
-        HomeTile quick = new HomeTile(HomeTileType.TEXT, 0, 0, w, 1);
-        quick.label = context.getString(R.string.mcl_section_quick_actions);
-        tiles.add(quick);
-        tiles.add(new HomeTile(HomeTileType.BROWSE_CONTENT, 0, 1, w, 1));
-        tiles.add(new HomeTile(HomeTileType.CUSTOM_CONTROLS, 0, 2, w, 1));
-        tiles.add(new HomeTile(HomeTileType.SEPARATOR, 0, 3, w, 1));
-        HomeTile tools = new HomeTile(HomeTileType.TEXT, 0, 4, w, 1);
-        tools.label = context.getString(R.string.mcl_section_instance_tools);
-        tiles.add(tools);
-        tiles.add(new HomeTile(HomeTileType.MANAGE_CONTENT, 0, 5, w, 1));
-        tiles.add(new HomeTile(HomeTileType.OPEN_FOLDER, 0, 6, w, 1));
-        tiles.add(new HomeTile(HomeTileType.INSTALL_JAR, 0, 7, w, 1));
-        tiles.add(new HomeTile(HomeTileType.SHARE_LOGS, 0, 8, w, 1));
+        tiles.add(new HomeTile(HomeTileType.ABOUT, 0, 0, w, 1));
+        tiles.add(new HomeTile(HomeTileType.CUSTOM_CONTROLS, 0, 1, w, 1));
+        tiles.add(new HomeTile(HomeTileType.BROWSE_CONTENT, 0, 2, w, 1));
+        tiles.add(new HomeTile(HomeTileType.MANAGE_CONTENT, 0, 3, w, 1));
+        tiles.add(new HomeTile(HomeTileType.OPEN_FOLDER, 0, 4, w, 1));
+        tiles.add(new HomeTile(HomeTileType.INSTALL_JAR, 0, 5, w, 1));
+        tiles.add(new HomeTile(HomeTileType.SHARE_LOGS, 0, 6, w, 1));
         return tiles;
     }
 

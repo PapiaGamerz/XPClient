@@ -21,6 +21,7 @@ import androidx.annotation.Nullable;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import git.artdeell.mojo.CustomControlsActivity;
+import git.artdeell.mojo.BuildConfig;
 import git.artdeell.mojo.MojoApplication;
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
@@ -215,6 +216,13 @@ public final class HomeTilesController {
         if (type == null || mHost.getContext() == null) return;
         Context context = mHost.requireContext();
         switch (type) {
+            case ABOUT:
+                new MaterialAlertDialogBuilder(mHost.requireContext())
+                        .setTitle(R.string.home_tile_about)
+                        .setMessage(mHost.getString(R.string.home_tile_about_message, BuildConfig.VERSION_NAME))
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+                break;
             case WIKI:
                 Tools.openURL(mHost.requireActivity(), Tools.URL_HOME);
                 break;

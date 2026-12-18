@@ -8,6 +8,7 @@ import git.artdeell.mojo.R;
 
 /** Every kind of tile the home screen can show */
 public enum HomeTileType {
+    ABOUT(R.string.home_tile_about, R.drawable.ic_px_info, 6, 1, false, true),
     WIKI(R.string.mcl_tab_wiki, R.drawable.ic_px_book, 4, 1, false, true),
     DISCORD(R.string.mcl_button_social_media, R.drawable.ic_social_media, 4, 1, false, true),
     CONTROLLER_SETTINGS(R.string.home_tile_controller_settings, R.drawable.ic_px_gestures, 4, 1, false, true),

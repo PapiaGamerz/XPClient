@@ -150,7 +150,7 @@ final class HomeTileView extends ViewGroup {
         setFocusable(true);
         mIcon = newIcon();
         mIcon.setImageResource(mType.icon);
-        mTitle = newText(13, true);
+        mTitle = newText(16, true);
         mTitle.setText(mType.label);
         addView(mIcon);
         addView(mTitle);
@@ -161,8 +161,8 @@ final class HomeTileView extends ViewGroup {
         setClickable(true);
         setFocusable(true);
         mIcon = newIcon();
-        mIcon.setImageResource(R.drawable.ic_mojo_full);
-        mTitle = newText(13, true);
+        mIcon.setImageResource(R.mipmap.ic_launcher);
+        mTitle = newText(17, true);
         mSubtitle = newText(11, false);
         mSubtitle.setTextColor(ThemeColors.get(this, com.google.android.material.R.attr.colorOnSurfaceVariant));
         mEditButton = newIconButton(R.drawable.ic_px_edit, R.string.home_instance_edit);
@@ -225,7 +225,7 @@ final class HomeTileView extends ViewGroup {
         mEditButton.setEnabled(!missing);
         mEditButton.setAlpha(missing ? 0.4f : 1f);
         if (instance == null) {
-            mIcon.setImageResource(R.drawable.ic_mojo_full);
+            mIcon.setImageResource(R.mipmap.ic_launcher);
             mTitle.setText(R.string.home_instance_missing);
             mSubtitle.setText("");
             setContentDescription(resources.getString(R.string.home_instance_missing));

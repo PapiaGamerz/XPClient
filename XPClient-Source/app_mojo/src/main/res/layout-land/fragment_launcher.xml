@@ -11,13 +11,14 @@
     android:layout_height="match_parent"
     android:background="?attr/colorSurfaceContainer">
 
-    <!-- Left sidebar = 33%, right pane = 67% -->
+    <!-- The home state uses a Zalith-style wide action list and a compact launch pane.
+         MainMenuFragment expands this pane for detail screens. -->
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/pane_guideline"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.33" />
+        app:layout_constraintGuide_percent="0.68" />
 
     <!-- ══════════════ LEFT SIDEBAR: a scrollable board of tiles, the same kind of tiles as the home screen has.
          Long press a tile or the empty space to edit it, tiles can be dragged over to the home screen and back. ══════════════ -->
@@ -72,12 +73,13 @@
     <LinearLayout
         android:id="@+id/bottom_bar"
         android:layout_width="0dp"
-        android:layout_height="@dimen/_44sdp"
+        android:layout_height="@dimen/_128sdp"
         android:layout_marginStart="4dp"
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="8dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingVertical="4dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/pane_guideline">
@@ -85,8 +87,8 @@
         <!-- Replace the version bar and the play button while the tiles are edited, so they never cover a tile -->
         <LinearLayout
             android:id="@+id/home_edit_controls"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
             android:layout_weight="1"
             android:background="@drawable/bg_home_edit_bar"
             android:gravity="center_vertical"
@@ -148,31 +150,40 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
-        <com.kdt.mcgui.mcVersionSpinner
-            android:id="@+id/mc_version_spinner"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/bg_popup_rounded"
-            android:drawableEnd="@drawable/spinner_arrow"
-            app:drawableEndPadding="@dimen/_1sdp"
-            app:drawableEndSize="@dimen/_12sdp"
-            app:drawableStartIntegerScaling="true"
-            app:drawableStartSize="@dimen/_32sdp" />
+        <LinearLayout
+            android:id="@+id/home_version_row"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_52sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <ImageButton
-            android:id="@+id/edit_profile_button"
-            android:layout_width="@dimen/_40sdp"
-            android:layout_height="match_parent"
-            android:layout_marginHorizontal="@dimen/_4sdp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_px_edit" />
+            <com.kdt.mcgui.mcVersionSpinner
+                android:id="@+id/mc_version_spinner"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_popup_rounded"
+                android:drawableEnd="@drawable/spinner_arrow"
+                app:drawableEndPadding="@dimen/_1sdp"
+                app:drawableEndSize="@dimen/_12sdp"
+                app:drawableStartIntegerScaling="true"
+                app:drawableStartSize="@dimen/_32sdp" />
+
+            <ImageButton
+                android:id="@+id/edit_profile_button"
+                android:layout_width="@dimen/_48sdp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:background="@drawable/bg_menu_button"
+                android:src="@drawable/ic_px_edit" />
+        </LinearLayout>
 
         <com.kdt.mcgui.MineButton
             android:id="@+id/play_button"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:minWidth="@dimen/_96sdp"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_60sdp"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginHorizontal="@dimen/_2sdp"
             android:text="@string/main_play"
             android:textAllCaps="true" />
     </LinearLayout>

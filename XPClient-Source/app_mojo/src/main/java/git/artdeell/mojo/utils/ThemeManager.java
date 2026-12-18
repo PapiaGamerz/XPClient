@@ -21,7 +21,7 @@ import git.artdeell.mojo.R;
  * Applies the user's theme mode (system / light / dark) and color source:
  * <ul>
  *     <li>dynamic: Material You wallpaper colors, Android 12+ only</li>
- *     <li>default: the static Copper palette</li>
+ *     <li>default: the static XP blue palette</li>
  *     <li>custom: a Material 3 palette generated from a user picked color, works on every Android version</li>
  * </ul>
  * The custom palettes are pre-generated theme overlays, one for each 10 degrees of HCT hue.
@@ -59,10 +59,10 @@ public final class ThemeManager {
             {"midnight", 0xFF3949AB, 0, 3},
             {"lavender", 0xFF7E57C2, 2, 0},
             {"rose", 0xFFD81B60, 1, 0},
-            {"amoled", 0xFFB87333, 0, 4},
+            {"amoled", 0xFF7C4DFF, 0, 4},
     };
 
-    public static final int DEFAULT_CUSTOM_COLOR = 0xFFB87333;
+    public static final int DEFAULT_CUSTOM_COLOR = 0xFF5C6CFF;
 
     private static final int HUE_STEP = 10;
 
@@ -71,6 +71,10 @@ public final class ThemeManager {
     /** Call once from Application#onCreate */
     public static void init(Application application) {
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(application);
+        // Give XP's first-run UI its blue-violet look. Keep any color source the user already chose.
+        if (!preferences.contains(PREF_COLOR_SOURCE)) {
+            preferences.edit().putString(PREF_COLOR_SOURCE, SOURCE_PRESET_PREFIX + "midnight").apply();
+        }
         applyThemeMode(preferences.getString(PREF_THEME_MODE, "system"));
         application.registerActivityLifecycleCallbacks(new ColorCallbacks());
     }
@@ -92,7 +96,7 @@ public final class ThemeManager {
     /** Applies the color source selected in the preferences onto the activity theme */
     public static void applyColors(@NonNull Activity activity) {
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(activity);
-        String source = preferences.getString(PREF_COLOR_SOURCE, SOURCE_DYNAMIC);
+        String source = preferences.getString(PREF_COLOR_SOURCE, SOURCE_PRESET_PREFIX + "midnight");
         if (SOURCE_DYNAMIC.equals(source)) {
             if (DynamicColors.isDynamicColorAvailable()) {
                 DynamicColors.applyToActivityIfAvailable(activity);

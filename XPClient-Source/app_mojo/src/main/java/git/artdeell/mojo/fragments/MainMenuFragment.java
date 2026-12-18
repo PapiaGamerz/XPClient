@@ -25,6 +25,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.ColorUtils;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -66,6 +67,7 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
     /* The two-pane views, null in portrait */
     private FrameLayout mRightPane;
     private View mBottomBar;
+    private View mVersionRow;
     /* The sidebar and the pane that replaces it while the content picker is open, null in portrait */
     private View mLeftSidebar;
     private FrameLayout mLeftPaneContainer;
@@ -170,6 +172,7 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
     void setHomeEditing(boolean editing, boolean rightAvailable) {
         mEditing = editing;
         if (mEditControls != null) mEditControls.setVisibility(editing ? View.VISIBLE : View.GONE);
+        if (mVersionRow != null) mVersionRow.setVisibility(editing ? View.GONE : View.VISIBLE);
         if (mAddRightButton != null) mAddRightButton.setVisibility(rightAvailable ? View.VISIBLE : View.GONE);
         for (View view : mVersionBarViews) {
             if (view != null) view.setVisibility(editing ? View.GONE : View.VISIBLE);
@@ -196,8 +199,17 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
     private void updatePaneBackground() {
         if (mRightPane == null) return;
         boolean atHome = getChildFragmentManager().getBackStackEntryCount() == 0;
-        boolean wallpaperHere = mHasWallpaper && (atHome || mShowOthers);
         View root = getView();
+        View guide = root == null ? null : root.findViewById(R.id.pane_guideline);
+        if (guide != null && guide.getLayoutParams() instanceof ConstraintLayout.LayoutParams) {
+            ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) guide.getLayoutParams();
+            float homeSplit = atHome ? 0.68f : 0.32f;
+            if (Math.abs(params.guidePercent - homeSplit) > 0.001f) {
+                params.guidePercent = homeSplit;
+                guide.setLayoutParams(params);
+            }
+        }
+        boolean wallpaperHere = mHasWallpaper && (atHome || mShowOthers);
         if (root != null && mHasWallpaper) {
             root.setBackgroundColor(wallpaperHere ? Color.TRANSPARENT : ThemeColors.surfaceContainer(requireContext()));
         }
@@ -531,6 +543,7 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
 
         mRightPane = view.findViewById(R.id.right_pane_container);
         mBottomBar = view.findViewById(R.id.bottom_bar);
+        mVersionRow = view.findViewById(R.id.home_version_row);
         mLeftSidebar = view.findViewById(R.id.left_sidebar);
         mLeftPaneContainer = view.findViewById(R.id.left_pane_container);
         mEditControls = view.findViewById(R.id.home_edit_controls);
@@ -607,6 +620,7 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
         getChildFragmentManager().removeOnBackStackChangedListener(mBackStackListener);
         mRightPane = null;
         mBottomBar = null;
+        mVersionRow = null;
         mLeftSidebar = null;
         mLeftPaneContainer = null;
         if (mHomeTiles != null) mHomeTiles.detachAll();

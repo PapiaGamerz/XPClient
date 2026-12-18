@@ -2,6 +2,21 @@
 
 All notable XP Client preview changes are listed here.
 
+## [0.1.0-alpha.3] - 2026-12-18
+
+### Changed
+
+- Merged a Zalith-style landscape home layout into the Copper-based XP launcher: a wide action list on the left and a selected-profile card, version selector, profile editor, and large Play button on the right.
+- Home actions now include About XP Client, control layouts, content browsing and management, game folder, JAR installer, and log sharing. These actions continue to use Copper's launcher engine and profile system.
+- Detail and configuration screens expand automatically to use most of the screen width.
+- Added XP branding in the launcher header and profile card, enlarged home action labels, and set the default interface palette to XP blue-violet.
+- Kept the round blue-cyan gameplay controls from alpha.2 and the supplied XP app icon.
+
+### Notes
+
+- Zalith's launcher engine was not substituted for Copper's. The app keeps one Minecraft launcher backend and uses its current features with a Zalith-inspired home/navigation layout.
+- Discord Rich Presence is not integrated. Physical Android gameplay has not been tested.
+
 ## [0.1.0-alpha.2] - 2026-12-18
 
 ### Changed
