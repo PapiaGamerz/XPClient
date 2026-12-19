@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XP Client strings. English source; translations are not shipped for these yet. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+
+    <!-- Navigation rail -->
+    <string name="xp_nav_home">Home</string>
+    <string name="xp_nav_mods">Mods</string>
+    <string name="xp_nav_settings">Settings</string>
+    <string name="xp_nav_controls">Controls</string>
+    <string name="xp_nav_gfx">GFX</string>
+    <string name="xp_nav_discord">Discord</string>
+    <string name="xp_nav_about">About</string>
+
+    <!-- Home -->
+    <string name="xp_hero_tagline">Play • Customize • Enjoy</string>
+    <string name="xp_hero_subtitle_default">Minecraft: Java Edition launcher by XP KING BD</string>
+    <string name="xp_hero_subtitle_account">Signed in as %1$s · %2$s</string>
+    <string name="xp_hero_subtitle_no_account">No account signed in · %1$s</string>
+    <string name="xp_home_game_version">Game Version</string>
+    <string name="xp_home_launch">Launch Game</string>
+    <string name="xp_home_edit_profile">Edit the selected profile</string>
+    <string name="xp_home_news_title">Latest Release</string>
+    <string name="xp_home_news_loading">Loading the Minecraft version list…</string>
+    <string name="xp_home_news_body_default">The newest Minecraft: Java Edition versions appear here once the version list has loaded.</string>
+    <string name="xp_home_news_release">Minecraft %1$s is the latest release</string>
+    <string name="xp_home_news_release_body">Released %1$s. Latest snapshot: %2$s.</string>
+    <string name="xp_home_news_unavailable">Version list unavailable</string>
+    <string name="xp_home_news_unavailable_body">XP Client could not reach Mojang\'s version manifest. Check the connection and reopen the launcher.</string>
+    <string name="xp_home_read_more">Read More</string>
+    <string name="xp_home_quick_title">Quick Features</string>
+    <string name="xp_quick_controls">Control Layouts</string>
+    <string name="xp_quick_video">Video Settings</string>
+    <string name="xp_quick_mods">Mods Manager</string>
+    <string name="xp_quick_update">Check Update</string>
+    <string name="xp_quick_manage">Manage Content</string>
+    <string name="xp_quick_folder">Game Folder</string>
+    <string name="xp_quick_jar">Install JAR</string>
+    <string name="xp_quick_logs">Share Logs</string>
+    <string name="xp_status_ready">Ready to play — %1$s</string>
+    <string name="xp_status_no_account">Sign in with a Microsoft account to play</string>
+    <string name="xp_status_no_instance">Select or create an instance to play</string>
+    <string name="xp_status_busy">Working…</string>
+    <string name="xp_brand_footer" translatable="false">XP CLIENT • XP KING BD</string>
+
+    <!-- Updates -->
+    <string name="xp_update_title">XP Client updates</string>
+    <string name="xp_update_available">Update available</string>
+    <string name="xp_update_checking">Checking for updates…</string>
+    <string name="xp_update_current_version">Installed: %1$s (build %2$d)</string>
+    <string name="xp_update_latest_version">Latest: %1$s — %2$s (build %3$d)</string>
+    <string name="xp_update_no_notes">No release notes were published for this version.</string>
+    <string name="xp_update_size">Download size: %1$s</string>
+    <string name="xp_update_size_unknown">Download size is not stated in the manifest.</string>
+    <string name="xp_update_starting">Starting the download…</string>
+    <string name="xp_update_downloading">%1$s of %2$s · %3$s</string>
+    <string name="xp_update_verifying">Verifying SHA-256 and the signing certificate…</string>
+    <string name="xp_update_verified">Verified. Android will ask you to confirm the install.</string>
+    <string name="xp_update_staged">Handed to the Android installer.</string>
+    <string name="xp_update_installed">XP Client was updated.</string>
+    <string name="xp_update_install_failed">The install did not finish: %1$s</string>
+    <string name="xp_update_failed">Failed: %1$s</string>
+    <string name="xp_update_check_failed">The update check failed: %1$s</string>
+    <string name="xp_update_up_to_date">XP Client is up to date (%1$s).</string>
+    <string name="xp_update_now">Update Now</string>
+    <string name="xp_update_install">Install</string>
+    <string name="xp_update_later">Later</string>
+    <string name="xp_update_exit">Exit</string>
+    <string name="xp_update_retry">Retry</string>
+    <string name="xp_update_not_configured">This build has no update endpoint. XP KING BD sets XP_UPDATE_MANIFEST_URL when the release is built; until then XP Client cannot check for updates and will not pretend to.</string>
+    <string name="xp_update_permission_title">Permission needed</string>
+    <string name="xp_update_permission_message">Android needs your permission for XP Client to start an app install. The install itself is still confirmed by Android, not by XP Client.</string>
+    <string name="xp_update_permission_open">Open settings</string>
+    <string name="xp_update_auto_check">Check for updates automatically</string>
+
+    <!-- Discord -->
+    <string name="xp_discord_title">XP Client Discord</string>
+    <string name="xp_discord_invite_missing">The official XP Client Discord invite is not set in this build. XP KING BD supplies it as XP_DISCORD_INVITE_URL at build time; XP Client will not send you to any other server.</string>
+    <string name="xp_discord_no_browser">No app on this device can open the invite link.</string>
+    <string name="xp_discord_status_disabled">Rich Presence is turned off.</string>
+    <string name="xp_discord_status_no_app_id">Rich Presence is unavailable: no Discord application id was set in this build.</string>
+    <string name="xp_discord_status_not_installed">Rich Presence is unavailable: Discord is not installed on this device.</string>
+    <string name="xp_discord_status_no_transport">Rich Presence is not connected: this build does not bundle a Discord presence transport, so nothing is published.</string>
+    <string name="xp_discord_activity_playing">Playing Minecraft with XP Client</string>
+    <string name="xp_discord_activity_version">Minecraft Java Edition %1$s</string>
+    <string name="xp_discord_activity_singleplayer">Singleplayer</string>
+    <string name="xp_discord_activity_multiplayer">Multiplayer</string>
+    <string name="xp_discord_activity_session">Session: %1$s</string>
+    <string name="xp_discord_activity_none">Nothing is running, so there is no activity to share.</string>
+
+    <!-- GFX -->
+    <string name="xp_gfx_title">XP GFX Engine</string>
+    <string name="xp_gfx_preset_power_saver">Power Saver</string>
+    <string name="xp_gfx_preset_balanced">Balanced</string>
+    <string name="xp_gfx_preset_performance">Performance</string>
+    <string name="xp_gfx_preset_custom">Custom</string>
+    <string name="xp_gfx_applied">Preset applied to the launcher settings.</string>
+    <string name="xp_gfx_applied_with_game">Preset applied to the launcher settings and to the instance\'s options.txt.</string>
+    <string name="xp_gfx_game_not_written">Launcher settings were applied. Game options were not: %1$s</string>
+    <string name="xp_gfx_recommended">Recommended for this device: %1$s</string>
+
+    <!-- About -->
+    <string name="xp_about_title">About XP Client</string>
+    <string name="xp_about_publisher">XP KING BD</string>
+    <string name="xp_about_label_version">Version</string>
+    <string name="xp_about_label_build">Build</string>
+    <string name="xp_about_label_package">Package</string>
+    <string name="xp_about_label_channel">Channel</string>
+    <string name="xp_about_label_signature">Signing SHA-256</string>
+    <string name="xp_about_label_abi">Device ABI</string>
+    <string name="xp_about_label_android">Android</string>
+    <string name="xp_about_label_ram">Device RAM</string>
+    <string name="xp_about_label_gpu">Graphics</string>
+    <string name="xp_about_label_update">Update endpoint</string>
+    <string name="xp_about_label_discord">Discord</string>
+    <string name="xp_about_not_configured">Not configured in this build</string>
+    <string name="xp_about_unknown">Unknown</string>
+    <string name="xp_about_licenses">Open-source licenses</string>
+    <string name="xp_about_licenses_body">XP Client is built on open-source Minecraft launcher technology. The upstream copyright notices and license texts are kept in the THIRD_PARTY_LICENSES directory of the source distribution and must stay with any redistribution. XP Client branding and interface are original to XP KING BD; the launcher engine, runtime and native components are not.</string>
+    <string name="xp_about_check_update">Check for updates</string>
+    <string name="xp_about_open_discord">Open the XP Client Discord</string>
+
+    <!-- Settings screen -->
+    <string name="xp_pref_screen_title">XP Client</string>
+    <string name="xp_pref_screen_summary">Updates, Discord and the XP GFX engine</string>
+    <string name="xp_pref_auto_check_summary">Check the XP Client release manifest when the launcher opens. Nothing is installed without your confirmation.</string>
+    <string name="xp_pref_check_now_summary">Check the release manifest now</string>
+    <string name="xp_pref_presence_status">Rich Presence status</string>
+    <string name="xp_pref_presence_enabled">Share XP Client activity</string>
+    <string name="xp_pref_presence_enabled_summary">Turn this off and XP Client shares nothing with Discord.</string>
+    <string name="xp_pref_presence_version">Show the Minecraft version</string>
+    <string name="xp_pref_presence_session">Show the session duration</string>
+    <string name="xp_pref_presence_multiplayer">Show singleplayer or multiplayer</string>
+</resources>

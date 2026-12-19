@@ -30,6 +30,27 @@ def getVersionName = {
     }
 }
 
+
+/**
+ * XP Client build-time configuration. Each value comes from an environment variable or a Gradle
+ * property and is empty when it is not supplied, so a build never ships an invented endpoint.
+ * See .env.example at the repository root.
+ */
+def xpConfig = { String name, String fallback ->
+    String value = System.getenv(name)
+    if (value == null || value.trim().isEmpty()) {
+        Object property = project.findProperty(name)
+        value = property == null ? null : property.toString()
+    }
+    return (value == null) ? fallback : value.trim()
+}
+
+/** Every release needs a higher version code than the one it replaces, or Android refuses it. */
+def xpVersionCode = {
+    String value = xpConfig('XP_VERSION_CODE', '')
+    return value.isEmpty() ? getDateSeconds() : Integer.parseInt(value)
+}
+
 def getCFApiKey = {
     String key = System.getenv("CURSEFORGE_API_KEY")
     if(key != null) return key
@@ -90,12 +111,18 @@ android {
         applicationId "com.xpclient.launcher"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode getDateSeconds()
+        versionCode xpVersionCode()
         versionName getVersionName()
         ndk { abiFilters 'arm64-v8a' }
         multiDexEnabled false //important
         resValue 'string', 'curseforge_api_key', getCFApiKey()
         resValue 'string', 'group_id', 'git.artdeell'
+
+        buildConfigField "String", "XP_BACKEND_URL", "\"${xpConfig('XP_BACKEND_URL', '')}\""
+        buildConfigField "String", "XP_UPDATE_MANIFEST_URL", "\"${xpConfig('XP_UPDATE_MANIFEST_URL', '')}\""
+        buildConfigField "String", "XP_DISCORD_INVITE_URL", "\"${xpConfig('XP_DISCORD_INVITE_URL', '')}\""
+        buildConfigField "String", "XP_DISCORD_APPLICATION_ID", "\"${xpConfig('XP_DISCORD_APPLICATION_ID', '1583121521432461458')}\""
+        buildConfigField "String", "XP_RELEASE_CHANNEL", "\"${xpConfig('XP_RELEASE_CHANNEL', 'alpha')}\""
     }
 
     flavorDimensions  = ["runtime"]

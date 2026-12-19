@@ -1,0 +1,20 @@
+{
+  "_comment": "Example XP Client update manifest for this build. apkUrl must be replaced with the real HTTPS download URL before publishing, and signingCertificateFingerprint with the release certificate once the build is release-signed. This build is debug-signed and is NOT a production release.",
+  "releases": [
+    {
+      "versionName": "0.2.0-alpha.4",
+      "versionCode": 172007,
+      "releaseTitle": "XP Client 0.2.0 alpha 4",
+      "releaseNotes": "New XP home screen and navigation rail, XP GFX engine presets, automatic APK updates with SHA-256 and certificate verification, Discord invite and presence settings, About XP Client.",
+      "minSdkVersion": 23,
+      "supportedABIs": ["arm64-v8a"],
+      "apkUrl": "",
+      "apkSize": 59882507,
+      "sha256": "9a8ed8c029b08c5df2b70d4f719476db3560576807bfa4c8bb718495ad618ff3",
+      "signingCertificateFingerprint": "a7251fd37a9103a33519447555512cd4d4fe868a3546d901e17cc8f49325217c",
+      "releaseChannel": "alpha",
+      "mandatoryUpdate": false,
+      "publishedAt": "2026-12-19T00:00:00Z"
+    }
+  ]
+}

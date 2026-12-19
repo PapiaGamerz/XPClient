@@ -1,191 +1,242 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Two-pane landscape main menu: tiles in the left sidebar while every screen
-    (add instance, accounts, editors, modpack search, ...) opens in the right pane.
+    XP Client landscape main menu.
+
+    Three columns and a status strip:
+      • the XP navigation rail on the left, rectangular boxed controls, one per section
+      • the content pane in the middle, which holds the XP home screen and every screen opened
+        from the rail (mods, settings, controls, editors, modpack search, ...)
+      • the launch column on the right: the game version card and the Launch Game button
+
+    The ids left_sidebar, left_pane_container, right_pane_container, bottom_bar, home_version_row,
+    mc_version_spinner, edit_profile_button and play_button are the ones MainMenuFragment drives.
 -->
-<androidx.constraintlayout.widget.ConstraintLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/fragment_menu_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurfaceContainer">
+    android:background="?attr/colorSurfaceContainer"
+    android:orientation="vertical">
 
-    <!-- The home state uses a Zalith-style wide action list and a compact launch pane.
-         MainMenuFragment expands this pane for detail screens. -->
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/pane_guideline"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.68" />
-
-    <!-- ══════════════ LEFT SIDEBAR: a scrollable board of tiles, the same kind of tiles as the home screen has.
-         Long press a tile or the empty space to edit it, tiles can be dragged over to the home screen and back. ══════════════ -->
-    <ScrollView
-        android:id="@+id/left_sidebar"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:fillViewport="true"
-        android:overScrollMode="never"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/pane_guideline"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <git.artdeell.mojo.home.HomeTileBoard
-            android:id="@+id/sidebar_tile_board"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-    </ScrollView>
-
-    <!-- Replaces the sidebar while Browse/Manage Content is open, see ContentPickerFragment -->
-    <FrameLayout
-        android:id="@+id/left_pane_container"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/pane_guideline"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- ══════════════ RIGHT PANE ══════════════
-         Hosts the home screen by default and every screen opened from the sidebar or the version bar.
-         When the bottom bar is hidden it collapses, and the pane grows to fill the height. -->
-    <FrameLayout
-        android:id="@+id/right_pane_container"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="4dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/bg_right_pane"
-        android:clipToOutline="true"
-        app:layout_constraintBottom_toTopOf="@id/bottom_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/pane_guideline"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_goneMarginBottom="8dp" />
-
-    <!-- ══════════════ BOTTOM BAR: instance selection and play, only shown on the home screen ══════════════ -->
     <LinearLayout
-        android:id="@+id/bottom_bar"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_128sdp"
-        android:layout_marginStart="4dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginBottom="8dp"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:paddingVertical="4dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/pane_guideline">
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
 
-        <!-- Replace the version bar and the play button while the tiles are edited, so they never cover a tile -->
+        <!-- ══════════════ XP NAVIGATION RAIL ══════════════ -->
+        <ScrollView
+            android:id="@+id/left_sidebar"
+            android:layout_width="@dimen/_74sdp"
+            android:layout_height="match_parent"
+            android:background="@drawable/xp_rail_background"
+            android:fillViewport="true"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="6dp">
+
+                <LinearLayout
+                    android:id="@+id/xp_nav_home"
+                    style="@style/XPNavItem">
+                    <ImageView style="@style/XPNavIcon" android:src="@drawable/ic_px_home"
+                        android:contentDescription="@string/xp_nav_home" />
+                    <TextView style="@style/XPNavLabel" android:text="@string/xp_nav_home" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/xp_nav_mods"
+                    style="@style/XPNavItem">
+                    <ImageView style="@style/XPNavIcon" android:src="@drawable/ic_px_search"
+                        android:contentDescription="@string/xp_nav_mods" />
+                    <TextView style="@style/XPNavLabel" android:text="@string/xp_nav_mods" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/xp_nav_settings"
+                    style="@style/XPNavItem">
+                    <ImageView style="@style/XPNavIcon" android:src="@drawable/ic_px_sliders"
+                        android:contentDescription="@string/xp_nav_settings" />
+                    <TextView style="@style/XPNavLabel" android:text="@string/xp_nav_settings" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/xp_nav_controls"
+                    style="@style/XPNavItem">
+                    <ImageView style="@style/XPNavIcon" android:src="@drawable/ic_px_gamepad"
+                        android:contentDescription="@string/xp_nav_controls" />
+                    <TextView style="@style/XPNavLabel" android:text="@string/xp_nav_controls" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/xp_nav_gfx"
+                    style="@style/XPNavItem">
+                    <ImageView style="@style/XPNavIcon" android:src="@drawable/ic_setting_video"
+                        android:contentDescription="@string/xp_nav_gfx" />
+                    <TextView style="@style/XPNavLabel" android:text="@string/xp_nav_gfx" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/xp_nav_discord"
+                    style="@style/XPNavItem">
+                    <ImageView style="@style/XPNavIcon" android:src="@drawable/ic_discord"
+                        android:contentDescription="@string/xp_nav_discord" />
+                    <TextView style="@style/XPNavLabel" android:text="@string/xp_nav_discord" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/xp_nav_about"
+                    style="@style/XPNavItem">
+                    <ImageView style="@style/XPNavIcon" android:src="@drawable/ic_px_info"
+                        android:contentDescription="@string/xp_nav_about" />
+                    <TextView style="@style/XPNavLabel" android:text="@string/xp_nav_about" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Replaces the rail while Browse / Manage Content is open, see ContentPickerFragment -->
+        <FrameLayout
+            android:id="@+id/left_pane_container"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="3"
+            android:visibility="gone" />
+
+        <!-- ══════════════ CONTENT PANE ══════════════ -->
+        <FrameLayout
+            android:id="@+id/right_pane_container"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="7"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_right_pane"
+            android:clipToOutline="true" />
+
+        <!-- ══════════════ LAUNCH COLUMN ══════════════ -->
         <LinearLayout
-            android:id="@+id/home_edit_controls"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_home_edit_bar"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="4dp"
-            android:visibility="gone">
+            android:id="@+id/bottom_bar"
+            android:layout_width="@dimen/_150sdp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="6dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:gravity="bottom"
+            android:orientation="vertical">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/home_edit_add_left"
-                style="@style/Widget.Copper.Button.TextButton"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minWidth="0dp"
-                android:paddingHorizontal="4dp"
-                android:text="@string/home_add_left"
-                android:textSize="12sp" />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/home_edit_add_right"
-                style="@style/Widget.Copper.Button.TextButton"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minWidth="0dp"
-                android:paddingHorizontal="4dp"
-                android:text="@string/home_add_right"
-                android:textSize="12sp" />
+            <!-- Game version card -->
+            <LinearLayout
+                android:id="@+id/home_version_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/xp_card"
+                android:orientation="vertical"
+                android:padding="8dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/home_edit_more"
-                style="@style/Widget.Copper.Button.TextButton"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minWidth="0dp"
-                android:paddingHorizontal="4dp"
-                android:text="@string/home_more"
-                android:textSize="12sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.08"
+                    android:paddingBottom="4dp"
+                    android:text="@string/xp_home_game_version"
+                    android:textAllCaps="true"
+                    android:textColor="#FFB9A8E8"
+                    android:textSize="@dimen/_9ssp"
+                    android:textStyle="bold" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/home_edit_done"
-                style="@style/Widget.Copper.Button.TonalButton"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginVertical="4dp"
-                android:layout_weight="1"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minWidth="0dp"
-                android:paddingHorizontal="4dp"
-                android:text="@string/home_edit_done"
-                android:textSize="12sp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:orientation="horizontal">
+
+                    <com.kdt.mcgui.mcVersionSpinner
+                        android:id="@+id/mc_version_spinner"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/xp_box_button"
+                        android:drawableEnd="@drawable/spinner_arrow"
+                        app:drawableEndPadding="@dimen/_1sdp"
+                        app:drawableEndSize="@dimen/_12sdp"
+                        app:drawableStartIntegerScaling="true"
+                        app:drawableStartSize="@dimen/_26sdp" />
+
+                    <ImageButton
+                        android:id="@+id/edit_profile_button"
+                        android:layout_width="@dimen/_40sdp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/xp_box_button"
+                        android:contentDescription="@string/xp_home_edit_profile"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_px_edit" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Launch Game -->
+            <Button
+                android:id="@+id/play_button"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_54sdp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/xp_play_button"
+                android:drawableStart="@drawable/ic_px_play"
+                android:drawablePadding="6dp"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="@string/xp_home_launch"
+                android:textAllCaps="true"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_14ssp"
+                android:textStyle="bold" />
         </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/home_version_row"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_52sdp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <com.kdt.mcgui.mcVersionSpinner
-                android:id="@+id/mc_version_spinner"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@drawable/bg_popup_rounded"
-                android:drawableEnd="@drawable/spinner_arrow"
-                app:drawableEndPadding="@dimen/_1sdp"
-                app:drawableEndSize="@dimen/_12sdp"
-                app:drawableStartIntegerScaling="true"
-                app:drawableStartSize="@dimen/_32sdp" />
-
-            <ImageButton
-                android:id="@+id/edit_profile_button"
-                android:layout_width="@dimen/_48sdp"
-                android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/_4sdp"
-                android:background="@drawable/bg_menu_button"
-                android:src="@drawable/ic_px_edit" />
-        </LinearLayout>
-
-        <com.kdt.mcgui.MineButton
-            android:id="@+id/play_button"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_60sdp"
-            android:layout_marginTop="@dimen/_6sdp"
-            android:layout_marginHorizontal="@dimen/_2sdp"
-            android:text="@string/main_play"
-            android:textAllCaps="true" />
     </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- ══════════════ STATUS STRIP ══════════════ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_22sdp"
+        android:background="#FF101014"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp">
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/xp_status_dot" />
+
+        <TextView
+            android:id="@+id/xp_status_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/xp_status_ready"
+            android:textColor="#FFD6D6E0"
+            android:textSize="@dimen/_9ssp" />
+
+        <TextView
+            android:id="@+id/xp_status_brand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/xp_brand_footer"
+            android:textColor="#FFA78BFA"
+            android:textSize="@dimen/_9ssp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

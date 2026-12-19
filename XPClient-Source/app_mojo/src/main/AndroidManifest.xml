@@ -26,6 +26,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- XP Client updates: lets the launcher ask Android to install a verified XP Client APK.
+         Android still shows its own confirmation; this does not allow a silent install. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:name=".MojoApplication"
@@ -143,6 +146,15 @@
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="This application is intended to run a 3rd-party piece of software which cannot be managed using the activity's saved instance state. This service is used for background persistence of this piece of software."/>
         </service>
+
+        <!-- Receives what Android's package installer reports about an XP Client update -->
+        <receiver
+            android:name="git.artdeell.mojo.xp.update.UpdateInstallReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="git.artdeell.mojo.xp.UPDATE_INSTALL_STATUS" />
+            </intent-filter>
+        </receiver>
     </application>
     <queries>
         <intent>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XP GFX Engine: device profile and the four presets -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/xp_gfx_title"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="@dimen/_14ssp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/xp_gfx_recommendation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="2dp"
+            android:textColor="#FFA78BFA"
+            android:textSize="@dimen/_9ssp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout android:id="@+id/xp_gfx_power_saver" style="@style/XPQuickTile">
+                <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_px_power"
+                    android:contentDescription="@string/xp_gfx_preset_power_saver" />
+                <TextView style="@style/XPQuickLabel" android:text="@string/xp_gfx_preset_power_saver" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/xp_gfx_balanced" style="@style/XPQuickTile">
+                <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_px_sliders"
+                    android:contentDescription="@string/xp_gfx_preset_balanced" />
+                <TextView style="@style/XPQuickLabel" android:text="@string/xp_gfx_preset_balanced" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/xp_gfx_performance" style="@style/XPQuickTile">
+                <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_px_zap"
+                    android:contentDescription="@string/xp_gfx_preset_performance" />
+                <TextView style="@style/XPQuickLabel" android:text="@string/xp_gfx_preset_performance" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/xp_gfx_custom" style="@style/XPQuickTile">
+                <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_px_alt_sliders"
+                    android:contentDescription="@string/xp_gfx_preset_custom" />
+                <TextView style="@style/XPQuickLabel" android:text="@string/xp_gfx_preset_custom" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/xp_gfx_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/_9ssp" />
+
+        <LinearLayout
+            android:id="@+id/xp_gfx_rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/xp_card"
+            android:orientation="vertical"
+            android:padding="12dp" />
+
+        <Button
+            android:id="@+id/xp_gfx_open_video"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/xp_box_button"
+            android:text="@string/xp_quick_video"
+            android:textColor="#FFE9E9F2"
+            android:textSize="@dimen/_10ssp" />
+    </LinearLayout>
+</ScrollView>

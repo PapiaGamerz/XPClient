@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XP Client design system: rectangular, boxed gaming controls with large labels -->
+<resources>
+
+    <!-- Navigation rail -->
+    <style name="XPNavItem">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/xp_nav_item</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:minHeight">@dimen/_48sdp</item>
+        <item name="android:paddingVertical">6dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+    </style>
+
+    <style name="XPNavIcon">
+        <item name="android:layout_width">@dimen/_22sdp</item>
+        <item name="android:layout_height">@dimen/_22sdp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">#FFE4E1F2</item>
+    </style>
+
+    <style name="XPNavLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingHorizontal">2dp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textColor">#FFE4E1F2</item>
+        <item name="android:textSize">@dimen/_9ssp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Quick feature controls on the home screen -->
+    <style name="XPQuickTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/_60sdp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginHorizontal">3dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/xp_box_button</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:padding">4dp</item>
+    </style>
+
+    <style name="XPQuickIcon">
+        <item name="android:layout_width">@dimen/_20sdp</item>
+        <item name="android:layout_height">@dimen/_20sdp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">#FFA78BFA</item>
+    </style>
+
+    <style name="XPQuickLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textColor">#FFE9E9F2</item>
+        <item name="android:textSize">@dimen/_9ssp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Rows of the About screen -->
+    <style name="XPAboutLabel">
+        <item name="android:layout_width">@dimen/_90sdp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#FF9A9AAE</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+    </style>
+
+    <style name="XPAboutValue">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">#FFE9E9F2</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+        <item name="android:textIsSelectable">true</item>
+    </style>
+</resources>

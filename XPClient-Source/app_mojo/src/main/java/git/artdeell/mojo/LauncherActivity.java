@@ -43,6 +43,8 @@ import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.extra.ExtraListener;
 import git.artdeell.mojo.fragments.MainMenuFragment;
 import git.artdeell.mojo.fragments.RightPaneHomeFragment;
+import git.artdeell.mojo.xp.discord.XPRichPresence;
+import git.artdeell.mojo.xp.update.XPUpdateDialog;
 import git.artdeell.mojo.fragments.MicrosoftLoginFragment;
 import git.artdeell.mojo.fragments.SelectAuthFragment;
 import git.artdeell.mojo.fragments.SettingsHostFragment;
@@ -169,6 +171,10 @@ public class LauncherActivity extends BaseActivity {
         }
         String normalizedVersionId = MoJsonExtras.normalizeVersionId(selectedInstance.versionId);
         JVersionList.Version mcVersion = MoJsonExtras.getListedVersion(normalizedVersionId);
+        // The real session state, for the Rich Presence preview and for a presence transport
+        // once one is linked in. The launcher cannot tell singleplayer from multiplayer from
+        // here, so it does not claim to: that stays false until the game reports otherwise.
+        XPRichPresence.onGameStarted(normalizedVersionId, false);
         new MoJsonDownloader().start(
                 this.getAssets(),
                 mcVersion,
@@ -329,6 +335,10 @@ public class LauncherActivity extends BaseActivity {
         ExtraCore.addExtraListener(ExtraConstants.LAUNCH_GAME, mLaunchGameListener);
 
         new AsyncVersionList().getVersionList(versions -> ExtraCore.setValue(ExtraConstants.RELEASE_TABLE, versions));
+
+        // XP Client update check. Silent when the app is current, when no endpoint is configured
+        // for this build, or when the check does not get through.
+        XPUpdateDialog.maybeCheckOnStart(this);
 
         mProgressLayout.observe(ProgressLayout.DOWNLOAD_GAME);
         mProgressLayout.observe(ProgressLayout.UNPACK_RUNTIME);

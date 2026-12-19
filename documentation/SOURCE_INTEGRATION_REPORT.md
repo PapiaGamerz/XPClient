@@ -24,3 +24,49 @@ Discord Rich Presence for application ID `1583121521432461458` is not integrated
 ## Build environment
 
 Java 21, Android SDK 36/build tools 35, and NDK 29 are installed under `D:\Java` and `D:\Android\Sdk`; Gradle caches are kept on D:. The Copper build initially exposed a Windows AIDL temporary-path issue, a missing copied SDL git pointer, and MojoExec/frame-counter API mismatches. The final native build and APK packaging succeeded after test-copy compatibility fixes. Gradle reported existing translated-string format warnings and deprecation warnings; these did not fail the build.
+
+## XP original work (alpha.4, 2026-12-19)
+
+Everything below was written for XP Client and is original to XP KING BD. It sits on top of the
+Copper engine; none of it replaces or forks engine code.
+
+| Area | Files |
+|---|---|
+| Build-time configuration | `app_mojo/src/main/java/git/artdeell/mojo/xp/XPConfig.java`, config block in `app_mojo/build.gradle` |
+| Update system | `xp/update/UpdateManifest.java`, `xp/update/XPUpdater.java`, `xp/update/XPUpdateDialog.java`, `xp/update/UpdateInstallReceiver.java`, `res/layout/dialog_xp_update.xml` |
+| Discord | `xp/discord/XPDiscord.java`, `xp/discord/XPRichPresence.java` |
+| GFX engine | `xp/gfx/DeviceProfile.java`, `xp/gfx/GfxPreset.java`, `fragments/XPGfxFragment.java`, `res/layout/fragment_xp_gfx.xml` |
+| Home and navigation | `res/layout-land/fragment_launcher.xml`, `res/layout/fragment_right_pane_home.xml`, `fragments/RightPaneHomeFragment.java`, navigation and status code in `fragments/MainMenuFragment.java` |
+| About and settings | `fragments/XPAboutFragment.java`, `prefs/screens/LauncherPreferenceXPFragment.java`, `res/xml/pref_xp.xml`, `res/layout/fragment_xp_about.xml` |
+| Design system | `res/drawable/xp_*.xml`, `res/values/styles_xp.xml`, `res/values/strings_xp.xml`, `res/drawable-nodpi/xp_brand_logo.png` |
+
+Engine changes outside `xp/` are minimal and deliberate:
+
+- `prefs/LauncherPreferences.findBestRAMAllocation` was made public so the GFX presets can cap the
+  heap against the launcher's own safe default instead of inventing one.
+- `LauncherActivity` gained the startup update check and the Rich Presence session hook.
+- `MainMenuFragment` lost the tile-board wiring and gained the XP navigation rail and status strip.
+  `HomeTilesController` and `HomeTileBoard` are left in the tree, unused, rather than deleted.
+- `AndroidManifest.xml` gained `REQUEST_INSTALL_PACKAGES` and the install-status receiver.
+
+### Honesty constraints applied
+
+- **Rich Presence is not connected.** Android has no public local Discord RPC socket and Discord's
+  Social SDK is not bundled. The code tracks real session state and reports `NO_TRANSPORT`; it
+  never shows a connected state or publishes a fabricated activity.
+- **No FPS is displayed.** The launcher cannot measure in-game frame rate from outside the game.
+- **The Latest Release card reads Mojang's version manifest** that the launcher already fetches.
+  When the manifest has not loaded, the card says so instead of showing a headline.
+- **The status strip** only says "ready to play" when an account is signed in and an instance is
+  selected; otherwise it names what is missing.
+- **Every configured endpoint is build-time and empty by default.** No URL or application id is
+  invented, and a feature without its value reports itself as not configured.
+- **The updater refuses** a download whose SHA-256, package name, version code or signing
+  certificate does not match, deletes it, and always hands installation to Android's own installer.
+
+### Still unverified
+
+No Android device was attached (`adb devices` empty). Installation, Microsoft sign-in, version
+download, gameplay, touch and gamepad input, the GFX presets' effect in-game, and the update
+download/install flow have **not** been exercised on hardware. The build is debug-signed; no
+production release key exists in this environment.

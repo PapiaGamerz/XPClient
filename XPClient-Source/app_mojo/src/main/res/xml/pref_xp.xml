@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XP Client: updates, Discord Rich Presence and the official Discord invite -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <git.artdeell.mojo.prefs.BackButtonPreference />
+
+    <PreferenceCategory android:title="@string/xp_update_title">
+
+        <SwitchPreferenceCompat
+            android:widgetLayout="@layout/preference_widget_material_switch"
+            android:key="xp_update_auto_check"
+            android:defaultValue="true"
+            android:icon="@drawable/ic_download"
+            android:title="@string/xp_update_auto_check"
+            android:summary="@string/xp_pref_auto_check_summary" />
+
+        <Preference
+            android:key="xp_update_check_now"
+            android:icon="@drawable/ic_refresh"
+            android:title="@string/xp_about_check_update"
+            android:summary="@string/xp_pref_check_now_summary" />
+
+        <Preference
+            android:key="xp_update_endpoint"
+            android:icon="@drawable/ic_px_hash"
+            android:selectable="false"
+            android:title="@string/xp_about_label_update" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/xp_discord_title">
+
+        <Preference
+            android:key="xp_discord_status"
+            android:icon="@drawable/ic_discord"
+            android:selectable="false"
+            android:title="@string/xp_pref_presence_status" />
+
+        <SwitchPreferenceCompat
+            android:widgetLayout="@layout/preference_widget_material_switch"
+            android:key="xp_presence_enabled"
+            android:defaultValue="true"
+            android:icon="@drawable/ic_px_eye"
+            android:title="@string/xp_pref_presence_enabled"
+            android:summary="@string/xp_pref_presence_enabled_summary" />
+
+        <SwitchPreferenceCompat
+            android:widgetLayout="@layout/preference_widget_material_switch"
+            android:key="xp_presence_show_version"
+            android:defaultValue="true"
+            android:dependency="xp_presence_enabled"
+            android:icon="@drawable/ic_px_info"
+            android:title="@string/xp_pref_presence_version" />
+
+        <SwitchPreferenceCompat
+            android:widgetLayout="@layout/preference_widget_material_switch"
+            android:key="xp_presence_show_session"
+            android:defaultValue="true"
+            android:dependency="xp_presence_enabled"
+            android:icon="@drawable/ic_px_mg_timer"
+            android:title="@string/xp_pref_presence_session" />
+
+        <SwitchPreferenceCompat
+            android:widgetLayout="@layout/preference_widget_material_switch"
+            android:key="xp_presence_show_multiplayer"
+            android:defaultValue="true"
+            android:dependency="xp_presence_enabled"
+            android:icon="@drawable/ic_px_world"
+            android:title="@string/xp_pref_presence_multiplayer" />
+
+        <Preference
+            android:key="xp_discord_invite"
+            android:icon="@drawable/ic_open_in_new"
+            android:title="@string/xp_about_open_discord" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/xp_about_title">
+
+        <Preference
+            android:key="xp_open_about"
+            android:icon="@drawable/ic_px_info"
+            android:title="@string/xp_about_title"
+            android:fragment="git.artdeell.mojo.fragments.XPAboutFragment" />
+
+        <Preference
+            android:key="xp_open_gfx"
+            android:icon="@drawable/ic_setting_video"
+            android:title="@string/xp_gfx_title"
+            android:fragment="git.artdeell.mojo.fragments.XPGfxFragment" />
+    </PreferenceCategory>
+</PreferenceScreen>

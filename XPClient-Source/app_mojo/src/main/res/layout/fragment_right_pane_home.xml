@@ -1,27 +1,282 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home screen of the right pane in the two-pane landscape main menu: a board of tiles on top of the launcher wallpaper -->
+<!--
+    The XP Client home screen, shown in the content pane of the landscape main menu:
+    the XP hero banner, the latest Minecraft release read from Mojang's version manifest,
+    and a row of rectangular quick-feature controls.
+-->
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- The wallpaper when it isn't fullscreen: only here, like it was before the tiles -->
+    <!-- The wallpaper when it isn't fullscreen: only here, behind the XP panels -->
     <com.kdt.mcgui.LauncherWallpaperView
         android:id="@+id/pane_wallpaper"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Only scrolls when "Infinite tiles" is on, otherwise the board is exactly as tall as the pane -->
     <ScrollView
         android:id="@+id/home_scroll"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
-        android:overScrollMode="never">
+        android:overScrollMode="never"
+        android:scrollbars="none">
 
-        <git.artdeell.mojo.home.HomeTileBoard
-            android:id="@+id/home_tile_board"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <!-- ══════════════ HERO ══════════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_92sdp"
+                android:background="@drawable/xp_hero_background"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp">
+
+                <ImageView
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="@dimen/_64sdp"
+                    android:contentDescription="@string/app_short_name"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/xp_brand_logo" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.14"
+                        android:text="@string/app_short_name"
+                        android:textAllCaps="true"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="@dimen/_22ssp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.10"
+                        android:paddingTop="2dp"
+                        android:text="@string/xp_hero_tagline"
+                        android:textAllCaps="true"
+                        android:textColor="#FFC4B5FD"
+                        android:textSize="@dimen/_10ssp" />
+
+                    <TextView
+                        android:id="@+id/xp_hero_subtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="6dp"
+                        android:text="@string/xp_hero_subtitle_default"
+                        android:textColor="#FF9A9AAE"
+                        android:textSize="@dimen/_9ssp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ══════════════ LATEST RELEASE ══════════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/xp_card"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/_16sdp"
+                        android:layout_height="@dimen/_16sdp"
+                        android:contentDescription="@string/xp_home_news_title"
+                        android:src="@drawable/ic_px_bell"
+                        android:tint="#FFA78BFA" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/xp_home_news_title"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="@dimen/_12ssp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/xp_news_headline"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/xp_home_news_loading"
+                            android:textColor="#FFF2F2F7"
+                            android:textSize="@dimen/_12ssp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/xp_news_body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="2"
+                            android:paddingTop="2dp"
+                            android:text="@string/xp_home_news_body_default"
+                            android:textColor="#FF9A9AAE"
+                            android:textSize="@dimen/_9ssp" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/xp_news_read_more"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_32sdp"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/xp_box_button"
+                        android:minWidth="@dimen/_80sdp"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/xp_home_read_more"
+                        android:textColor="#FFE9E9F2"
+                        android:textSize="@dimen/_10ssp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ══════════════ QUICK FEATURES ══════════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/xp_card"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/_16sdp"
+                        android:layout_height="@dimen/_16sdp"
+                        android:contentDescription="@string/xp_home_quick_title"
+                        android:src="@drawable/ic_px_zap"
+                        android:tint="#FFA78BFA" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/xp_home_quick_title"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="@dimen/_12ssp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/xp_quick_controls"
+                        style="@style/XPQuickTile">
+                        <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_px_gamepad"
+                            android:contentDescription="@string/xp_quick_controls" />
+                        <TextView style="@style/XPQuickLabel" android:text="@string/xp_quick_controls" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/xp_quick_video"
+                        style="@style/XPQuickTile">
+                        <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_setting_video"
+                            android:contentDescription="@string/xp_quick_video" />
+                        <TextView style="@style/XPQuickLabel" android:text="@string/xp_quick_video" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/xp_quick_mods"
+                        style="@style/XPQuickTile">
+                        <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_px_search"
+                            android:contentDescription="@string/xp_quick_mods" />
+                        <TextView style="@style/XPQuickLabel" android:text="@string/xp_quick_mods" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/xp_quick_update"
+                        style="@style/XPQuickTile">
+                        <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_download"
+                            android:contentDescription="@string/xp_quick_update" />
+                        <TextView style="@style/XPQuickLabel" android:text="@string/xp_quick_update" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/xp_quick_manage"
+                        style="@style/XPQuickTile">
+                        <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_folder_managed"
+                            android:contentDescription="@string/xp_quick_manage" />
+                        <TextView style="@style/XPQuickLabel" android:text="@string/xp_quick_manage" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/xp_quick_folder"
+                        style="@style/XPQuickTile">
+                        <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_px_folder"
+                            android:contentDescription="@string/xp_quick_folder" />
+                        <TextView style="@style/XPQuickLabel" android:text="@string/xp_quick_folder" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/xp_quick_jar"
+                        style="@style/XPQuickTile">
+                        <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_px_java_run"
+                            android:contentDescription="@string/xp_quick_jar" />
+                        <TextView style="@style/XPQuickLabel" android:text="@string/xp_quick_jar" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/xp_quick_logs"
+                        style="@style/XPQuickTile">
+                        <ImageView style="@style/XPQuickIcon" android:src="@drawable/ic_px_sharelog"
+                            android:contentDescription="@string/xp_quick_logs" />
+                        <TextView style="@style/XPQuickLabel" android:text="@string/xp_quick_logs" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
     </ScrollView>
 </FrameLayout>

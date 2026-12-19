@@ -51,6 +51,8 @@ import git.artdeell.mojo.utils.FileUtils;
 import git.artdeell.mojo.utils.LauncherBackground;
 import git.artdeell.mojo.utils.ThemeColors;
 import git.artdeell.mojo.utils.WorldUtils;
+import git.artdeell.mojo.authenticator.accounts.Accounts;
+import git.artdeell.mojo.xp.discord.XPDiscord;
 
 import java.util.List;
 import java.io.File;
@@ -73,6 +75,10 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
     private FrameLayout mLeftPaneContainer;
     /* The tiles of the sidebar and of the home screen, null in portrait */
     private HomeTilesController mHomeTiles;
+    /* The items of the XP navigation rail, null in portrait */
+    private View[] mNavItems;
+    /* The status strip at the bottom of the XP layout, null in portrait */
+    private TextView mStatusText;
     /* The buttons that replace the version bar while the tiles are edited */
     private View mEditControls;
     private View mAddRightButton;
@@ -104,6 +110,7 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
         // Back at the home screen: instances may have been created, renamed or deleted
         if (mVersionSpinner != null && getChildFragmentManager().getBackStackEntryCount() == 0) {
             mVersionSpinner.reloadProfiles();
+            markNavSelected(R.id.xp_nav_home);
         }
     };
 
@@ -200,15 +207,7 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
         if (mRightPane == null) return;
         boolean atHome = getChildFragmentManager().getBackStackEntryCount() == 0;
         View root = getView();
-        View guide = root == null ? null : root.findViewById(R.id.pane_guideline);
-        if (guide != null && guide.getLayoutParams() instanceof ConstraintLayout.LayoutParams) {
-            ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) guide.getLayoutParams();
-            float homeSplit = atHome ? 0.68f : 0.32f;
-            if (Math.abs(params.guidePercent - homeSplit) > 0.001f) {
-                params.guidePercent = homeSplit;
-                guide.setLayoutParams(params);
-            }
-        }
+        // The XP layout is a fixed navigation rail plus weighted panes, so there is no split to move
         boolean wallpaperHere = mHasWallpaper && (atHome || mShowOthers);
         if (root != null && mHasWallpaper) {
             root.setBackgroundColor(wallpaperHere ? Color.TRANSPARENT : ThemeColors.surfaceContainer(requireContext()));
@@ -546,13 +545,14 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
         mVersionRow = view.findViewById(R.id.home_version_row);
         mLeftSidebar = view.findViewById(R.id.left_sidebar);
         mLeftPaneContainer = view.findViewById(R.id.left_pane_container);
-        mEditControls = view.findViewById(R.id.home_edit_controls);
-        mAddRightButton = view.findViewById(R.id.home_edit_add_right);
+        // The tile editor is not part of the XP layout; these stay null and the guards below hold
+        mEditControls = null;
+        mAddRightButton = null;
         mVersionBarViews = new View[]{mVersionSpinner, mEditProfileButton, mPlayButton};
         getChildFragmentManager().addOnBackStackChangedListener(mBackStackListener);
         if (isTwoPane()) {
             applyWallpaperBackdrop(view);
-            setupHomeTiles(view);
+            setupXPNavigation(view);
         }
 
         FragmentManager childManager = getChildFragmentManager();
@@ -601,17 +601,80 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
         if (mOpenDirectoryButton != null) mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
     }
 
-    /** Landscape: the tiles of the sidebar and the buttons that edit them */
-    private void setupHomeTiles(@NonNull View view) {
-        mHomeTiles = new HomeTilesController(this);
-        view.findViewById(R.id.home_edit_add_left).setOnClickListener(
-                v -> mHomeTiles.onAddClicked(HomeTilesController.Side.LEFT));
-        view.findViewById(R.id.home_edit_add_right).setOnClickListener(
-                v -> mHomeTiles.onAddClicked(HomeTilesController.Side.RIGHT));
-        view.findViewById(R.id.home_edit_more).setOnClickListener(v -> mHomeTiles.showMoreMenu(v));
-        view.findViewById(R.id.home_edit_done).setOnClickListener(v -> mHomeTiles.exitEditMode());
-        HomeTileBoard sidebar = view.findViewById(R.id.sidebar_tile_board);
-        if (sidebar != null) mHomeTiles.attachLeft(sidebar);
+    /**
+     * Landscape: the XP navigation rail. Each item is a rectangular control that opens a real
+     * screen; the rail keeps the one that is open marked as selected.
+     */
+    private void setupXPNavigation(@NonNull View view) {
+        mNavItems = new View[]{
+                view.findViewById(R.id.xp_nav_home),
+                view.findViewById(R.id.xp_nav_mods),
+                view.findViewById(R.id.xp_nav_settings),
+                view.findViewById(R.id.xp_nav_controls),
+                view.findViewById(R.id.xp_nav_gfx),
+                view.findViewById(R.id.xp_nav_discord),
+                view.findViewById(R.id.xp_nav_about)};
+
+        bindNavItem(view, R.id.xp_nav_home, v -> clearRightPane());
+        bindNavItem(view, R.id.xp_nav_mods, v -> showContentPicker(false));
+        bindNavItem(view, R.id.xp_nav_settings, v -> Tools.swapFragment(requireActivity(),
+                SettingsHostFragment.class, SettingsHostFragment.TAG, null));
+        bindNavItem(view, R.id.xp_nav_controls, v ->
+                startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
+        bindNavItem(view, R.id.xp_nav_gfx, v -> Tools.swapFragment(requireActivity(),
+                XPGfxFragment.class, XPGfxFragment.TAG, null));
+        bindNavItem(view, R.id.xp_nav_discord, v -> {
+            if (getActivity() instanceof androidx.appcompat.app.AppCompatActivity) {
+                XPDiscord.openInvite((androidx.appcompat.app.AppCompatActivity) getActivity());
+            }
+        });
+        bindNavItem(view, R.id.xp_nav_about, v -> Tools.swapFragment(requireActivity(),
+                XPAboutFragment.class, XPAboutFragment.TAG, null));
+
+        markNavSelected(R.id.xp_nav_home);
+        mStatusText = view.findViewById(R.id.xp_status_text);
+        refreshStatus();
+    }
+
+    /**
+     * The status strip says what the launcher is actually ready to do. It only claims "ready to
+     * play" when an account is signed in and an instance is selected.
+     */
+    private void refreshStatus() {
+        if (mStatusText == null) return;
+        Instance instance = null;
+        boolean hasAccount = false;
+        try {
+            instance = Instances.loadSelectedInstance();
+            hasAccount = Accounts.getCurrent() != null;
+        } catch (RuntimeException ignored) {
+            // Storage not ready yet: fall through to the "what is missing" lines below
+        }
+        if (!hasAccount) {
+            mStatusText.setText(R.string.xp_status_no_account);
+        } else if (instance == null) {
+            mStatusText.setText(R.string.xp_status_no_instance);
+        } else {
+            String version = instance.versionId == null ? "" : instance.versionId;
+            mStatusText.setText(getString(R.string.xp_status_ready, version));
+        }
+    }
+
+    private void bindNavItem(@NonNull View root, int id, @NonNull View.OnClickListener action) {
+        View item = root.findViewById(id);
+        if (item == null) return;
+        item.setOnClickListener(v -> {
+            // Discord leaves the launcher, so it never becomes the selected section
+            if (id != R.id.xp_nav_discord) markNavSelected(id);
+            action.onClick(v);
+        });
+    }
+
+    private void markNavSelected(int id) {
+        if (mNavItems == null) return;
+        for (View item : mNavItems) {
+            if (item != null) item.setSelected(item.getId() == id);
+        }
     }
 
     @Override
@@ -625,6 +688,8 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
         mLeftPaneContainer = null;
         if (mHomeTiles != null) mHomeTiles.detachAll();
         mHomeTiles = null;
+        mNavItems = null;
+        mStatusText = null;
         mEditControls = null;
         mAddRightButton = null;
         mVersionBarViews = new View[0];
@@ -650,6 +715,7 @@ public class MainMenuFragment extends Fragment implements ContentPaneHost {
     public void onResume() {
         super.onResume();
         if (mHomeTiles != null) mHomeTiles.onResume();
+        refreshStatus();
         ExtraCore.setValue(ExtraConstants.REFRESH_ACCOUNT_SPINNER, true);
         // Runs after the task listeners, which could have changed the bar
         if (mBottomBar != null) mBottomBar.post(this::updateBottomBar);
