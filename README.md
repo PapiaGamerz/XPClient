@@ -7,6 +7,15 @@ The launcher engine underneath — Minecraft version handling, instances, accoun
 native graphics and input — is the open-source Copper / Mojo launcher (a PojavLauncher derivative)
 and stays under its own licenses. See [`THIRD_PARTY_LICENSES/`](THIRD_PARTY_LICENSES/).
 
+## Download
+
+**[XP-Client-arm64-debug.apk](https://github.com/PapiaGamerz/XPClient/releases/download/v0.2.0-alpha.4/XP-Client-arm64-debug.apk)** — 59,882,507 bytes, from the
+[v0.2.0-alpha.4 release](https://github.com/PapiaGamerz/XPClient/releases/tag/v0.2.0-alpha.4).
+
+SHA-256 `9a8ed8c029b08c5df2b70d4f719476db3560576807bfa4c8bb718495ad618ff3`.
+ARM64 only, Android 6.0 (API 23) and up, package `com.xpclient.launcher.debug`.
+Debug-signed alpha preview, untested on a device — read the limitations below.
+
 ## What this build has
 
 - **XP home screen** — navigation rail (Home, Mods, Settings, Controls, GFX, Discord, About), XP
